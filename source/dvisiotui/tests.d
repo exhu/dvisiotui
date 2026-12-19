@@ -262,3 +262,167 @@ unittest
   assert(!alive && ev.type == Event.Type.quit);
   app.close();
 }
+
+unittest
+{ // JSON desktop: layout, menu, status, forward target, model wiring
+  auto be = new TestBackend(80, 24);
+  auto app = new App(be);
+
+  auto preName = new TextModel("Ada");
+  UiBindings bind;
+  bind.bind("name", preName);
+
+  auto ui = parseUi(`{
+    "type": "desktop",
+    "ids": { "run": 200, "quit": 201 },
+    "menu": [
+      { "title": "~F~ile", "items": [
+        { "text": "~R~un", "id": "run", "shortcut": "F2" },
+        "---",
+        { "text": "E~x~it", "id": "quit" }
+      ] }
+    ],
+    "status": {
+      "items": [ { "text": "~F2~ Run", "key": "f2", "id": "run" } ],
+      "info": "statusInfo"
+    },
+    "root": {
+      "type": "split",
+      "orientation": "horizontal",
+      "ratio": 0.55,
+      "children": [
+        {
+          "type": "pane",
+          "title": "Form",
+          "child": {
+            "type": "vbox",
+            "gap": 1,
+            "children": [
+              {
+                "type": "grid",
+                "cols": 2,
+                "children": [
+                  { "type": "label", "text": "~N~ame:", "target": "nameIn" },
+                  { "type": "textinput", "name": "nameIn", "model": "name" },
+                  { "type": "label", "text": "Opt:" },
+                  { "type": "checkbox", "label": "~E~nabled",
+                    "model": "flag", "value": false }
+                ]
+              },
+              { "type": "radio", "model": "mode", "selected": 0,
+                "items": ["~F~ast", "~S~low"] },
+              { "type": "progress", "model": "prog", "value": 0.5 }
+            ]
+          }
+        },
+        {
+          "type": "pane",
+          "title": "Items",
+          "child": {
+            "type": "listbox",
+            "name": "list",
+            "model": "items",
+            "id": "pick",
+            "items": ["alpha", "beta", "gamma"]
+          }
+        }
+      ]
+    },
+    "focus": "list",
+    "dialogs": {
+      "confirm": {
+        "type": "dialog",
+        "title": "Confirm",
+        "content": { "type": "label", "model": "name" },
+        "buttons": [
+          { "label": "~O~K", "id": "ok", "default": true },
+          { "label": "~C~ancel", "id": "cancel" }
+        ]
+      }
+    }
+  }`, bind);
+
+  ui.applyTo(app);
+  ui.textModel("statusInfo").text = "OK";
+  app.draw();
+  auto t = screenText(app);
+  assert(t.canFind("Form") && t.canFind("Items") && t.canFind("50%"), t);
+  assert(t.canFind("alpha") && t.canFind("Ada"), t);
+
+  // Focus started on list; arrow down moves selection in ListModel
+  be.feed("\x1b[B");
+  pump(app);
+  assert(ui.listModel("items").selected == 1);
+
+  // Alt+N focuses nameIn via forward-referenced Label target; typing mutates
+  // pre-bound model
+  be.feed("\x1bn!");
+  pump(app);
+  assert(preName.text == "Ada!");
+
+  // Alt+E toggles checkbox, Alt+S selects radio "Slow"
+  be.feed("\x1be\x1bs");
+  pump(app);
+  assert(ui.boolModel("flag").value);
+  assert(ui.choiceModel("mode").selected == 1);
+
+  // F2 triggers status bar item "run" (id 200)
+  be.feed("\x1bOQ");
+  auto evs = pump(app);
+  bool sawRun;
+  foreach (e; evs)
+    if (e.type == Event.Type.activated && e.id == ui.id("run"))
+      sawRun = true;
+  assert(sawRun);
+
+  // Named dialog builds, shares model, closes, and can be re-opened
+  auto dlg = ui.buildDialog("confirm");
+  app.show(dlg);
+  app.draw();
+  assert(screenText(app).canFind("Ada!"));
+  be.feed("\r");
+  pump(app);
+  assert(dlg.done && dlg.result == Id.ok);
+
+  // Re-opening same dialog resets done/result cleanly
+  app.show(dlg);
+  assert(!dlg.done && dlg.result == Id.none);
+  be.feed("\x1b");
+  pump(app);
+  pump(app);
+  assert(dlg.done && dlg.result == Id.cancel);
+  app.close();
+}
+
+unittest
+{ // Smoke-test example JSON files load and render headlessly
+  import std.file : exists;
+
+  if ("examples/json_app.json".exists)
+  {
+    auto be = new TestBackend(90, 28);
+    auto app = new App(be);
+    auto ui = loadUiFile("examples/json_app.json");
+    ui.applyTo(app);
+    app.draw();
+    auto t = screenText(app);
+    assert(t.canFind("Build Configuration") && t.canFind("Presets"), t);
+    auto dlg = ui.buildDialog("settings");
+    app.show(dlg);
+    app.draw();
+    assert(screenText(app).canFind("Remote Settings"));
+    app.close();
+  }
+  if ("examples/json_dialog.json".exists)
+  {
+    auto be = new TestBackend(80, 24);
+    auto app = new App(be);
+    auto ui = loadUiFile("examples/json_dialog.json");
+    assert(ui.kind == UiDocument.Kind.dialog);
+    ui.applyTo(app);
+    app.draw();
+    auto t = screenText(app);
+    assert(t.canFind("User Profile") && t.canFind("Ada Lovelace"), t);
+    app.close();
+  }
+}

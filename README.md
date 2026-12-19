@@ -9,6 +9,7 @@ A Turbo Vision flavoured text-UI library for D. Pure D (POSIX termios + ANSI/xte
 * Windows are **tiled panes** (`Pane`, `Split` – drag the seam with the mouse); only one **modal `Dialog`** at a time (with shadow). Drop-down menus are drawn as a transient overlay.
 * Keyboard and mouse everywhere (click, double click, drag select, wheel, scroll bars, hot keys, Tab/arrows, F10 menu).
 * **Themes**: `turboVision()` (default), `turboVisionAscii()` (7-bit frames), `monochrome()`, `midnight()` (RGB); build your own `Theme` struct (styles + glyph sets).
+* **Optional JSON UI**: describe desktops, dialogs, layouts, widgets, models, and symbolic IDs in JSON (`parseUi` / `loadUiFile`), wire models by name, and preview live with `ui_preview`.
 
 ```d
 import dvisiotui;
@@ -51,6 +52,8 @@ while (app.poll(ev, 50 /*ms, optional: yields Event.Type.timer*/)) {
     dub run  --compiler=ldc2 --config=file_dialog    # fileDialog() open/save
     dub run  --compiler=ldc2 --config=editor -- file # menu, status bar, text area, find
     dub run  --compiler=ldc2 --config=theme_switcher # runtime theme change incl. ASCII
+    dub run  --compiler=ldc2 --config=json_app       # UI loaded from JSON + wired models
+    dub run  --compiler=ldc2 --config=ui_preview -- examples/json_app.json # live JSON UI previewer
 
 ## Layout of the source
 

@@ -102,6 +102,8 @@ final class Desktop : Widget
       close(ctx);
     }
     prevFocus = ctx.focused;
+    d.done = false;
+    d.result = Id.none;
     modal = d;
     ctx.focused = null;
     ensureFocus(ctx);

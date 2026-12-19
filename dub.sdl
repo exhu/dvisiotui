@@ -38,3 +38,13 @@ configuration "theme_switcher" {
 	targetName "theme_switcher"
 	mainSourceFile "examples/theme_switcher.d"
 }
+configuration "json_app" {
+	targetType "executable"
+	targetName "json_app"
+	mainSourceFile "examples/json_app.d"
+}
+configuration "ui_preview" {
+	targetType "executable"
+	targetName "ui_preview"
+	mainSourceFile "tools/ui_preview.d"
+}

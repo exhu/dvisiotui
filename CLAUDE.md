@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 D library (dub, no dependencies). The README uses `ldc2`:
 
     dub test --compiler=ldc2 --config=library            # all unittests (incl. source/dvisiotui/tests.d)
-    dub run  --compiler=ldc2 --config=<example>          # hello_dialog | checkboxes | progress | file_dialog | editor | theme_switcher
+    dub run  --compiler=ldc2 --config=<example>          # hello_dialog | checkboxes | progress | file_dialog | editor | theme_switcher | json_app
+    dub run  --compiler=ldc2 --config=ui_preview -- [f]  # interactive JSON UI previewer
 
 Each `examples/*.d` is its own dub `configuration` (own `mainSourceFile`); a new example needs a new configuration in `dub.sdl` and, since dub drops the binary in the repo root, an entry in `.gitignore`. Examples need a real TTY (raw mode, alt screen, mouse).
 

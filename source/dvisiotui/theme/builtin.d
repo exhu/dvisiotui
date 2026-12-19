@@ -153,3 +153,41 @@ Theme midnight()
   t.statusHotkey = st(Color.rgb(255, 150, 100), Color.rgb(30, 32, 48));
   return t;
 }
+
+/// All built-in themes in display order.
+Theme[] builtinThemes()
+{
+  return [turboVision(), turboVisionAscii(), monochrome(), midnight()];
+}
+
+/// Look up a built-in theme by canonical or display name (case-insensitive).
+bool themeByName(string name, out Theme t)
+{
+  import std.uni : toLower;
+
+  switch (name.toLower())
+  {
+  case "turbovision":
+  case "turbo-vision":
+  case "turbo_vision":
+  case "turbo vision":
+    t = turboVision();
+    return true;
+  case "turbovisionascii":
+  case "turbo-vision-ascii":
+  case "turbo_vision_ascii":
+  case "turbo vision (ascii)":
+  case "ascii":
+    t = turboVisionAscii();
+    return true;
+  case "monochrome":
+  case "mono":
+    t = monochrome();
+    return true;
+  case "midnight":
+    t = midnight();
+    return true;
+  default:
+    return false;
+  }
+}
