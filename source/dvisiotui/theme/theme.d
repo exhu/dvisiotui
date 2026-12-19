@@ -26,7 +26,7 @@ struct Theme
   Style hotkey; /// hotkey letter in labels
   Style input, inputFocus, inputSelection;
   Style disabled;
-  Style check, checkFocus;
+  Style check, checkFocus, checkHotkey, checkDisabled; /// clusters
   Style listItem, listSelected, listFocused;
   Style scrollbar, scrollThumb;
   Style progress, progressDone;

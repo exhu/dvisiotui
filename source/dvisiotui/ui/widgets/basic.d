@@ -269,13 +269,14 @@ final class Checkbox : Widget
   override void draw(Canvas c, Context ctx)
   {
     auto t = ctx.theme;
-    auto st = !enabled ? t.disabled : ctx.isFocused(this) ? t.checkFocus : t
-      .check;
-    c.fill(Rect(rect.x, rect.y, rect.w, 1), ' ', t.window);
+    immutable focused = ctx.isFocused(this);
+    auto st = !enabled ? t.checkDisabled : focused ? t.checkFocus : t.check;
+    c.fill(Rect(rect.x, rect.y, rect.w, 1), ' ',
+        enabled ? t.check : t.checkDisabled);
     auto box = model.value ? t.glyphs.checkOn : t.glyphs.checkOff;
     c.text(rect.x, rect.y, box, st);
     drawMarkup(c, rect.x + 4, rect.y, mk, st,
-        ctx.isFocused(this) ? st : t.hotkey);
+        (focused || !enabled) ? st : t.checkHotkey);
   }
 }
 
@@ -381,12 +382,13 @@ final class RadioGroup : Widget
     {
       immutable y = rect.y + cast(int) i;
       immutable sel = model.selected == cast(int) i;
-      auto st = !enabled ? t.disabled : (sel && ctx.isFocused(this)) ? t
-        .checkFocus : t.check;
-      c.fill(Rect(rect.x, y, rect.w, 1), ' ', t.window);
+      immutable hi = sel && ctx.isFocused(this);
+      auto st = !enabled ? t.checkDisabled : hi ? t.checkFocus : t.check;
+      c.fill(Rect(rect.x, y, rect.w, 1), ' ',
+          enabled ? t.check : t.checkDisabled);
       c.text(rect.x, y, sel ? t.glyphs.radioOn : t.glyphs.radioOff, st);
-      drawMarkup(c, rect.x + 4, y, it, st, (sel && ctx.isFocused(this)) ? st : t
-          .hotkey);
+      drawMarkup(c, rect.x + 4, y, it, st,
+          (hi || !enabled) ? st : t.checkHotkey);
     }
   }
 }

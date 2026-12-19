@@ -19,7 +19,7 @@ void main()
   app.desktop.root = new Pane("dvisiotui demo",
       new Label("Welcome to dvisiotui.\n\n" ~ "  F10 / Alt+F  open the menu\n"
         ~ "  Tab          move between controls\n"
-        ~ "  Alt+letter   jump to a control (red letters)\n"
+        ~ "  Alt+letter   jump to a control (highlighted)\n"
         ~ "  Mouse        click anything\n" ~ "  Ctrl+C       quit"));
   app.desktop.menu = new MenuBar([
     Menu("~F~ile", [

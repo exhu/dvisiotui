@@ -74,7 +74,7 @@ class Pane : Container
       immutable tw = textWidth(tt);
       immutable x = rect.x + max(1, (rect.w - tw) / 2);
       c.pushClip(Rect(rect.x + 1, rect.y, rect.w - 2, 1));
-      c.text(x, rect.y, tt, t.title);
+      c.text(x, rect.y, tt, active ? t.title : t.frame);
       c.popClip();
     }
   }

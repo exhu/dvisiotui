@@ -222,10 +222,14 @@ final class Flusher
     case 0:
       break;
     case 1:
+      // Palette indices are in DOS/VGA order (1 = blue, 4 = red); ANSI SGR
+      // swaps those bits (1 = red, 4 = blue).
+      static immutable ubyte[8] dosToAnsi = [0, 4, 2, 6, 1, 5, 3, 7];
+      immutable a = dosToAnsi[c.r & 7];
       if (c.r < 8)
-        o ~= ";" ~ ((bg ? 40 : 30) + c.r).to!string;
+        o ~= ";" ~ ((bg ? 40 : 30) + a).to!string;
       else
-        o ~= ";" ~ ((bg ? 100 : 90) + c.r - 8).to!string;
+        o ~= ";" ~ ((bg ? 100 : 90) + a).to!string;
       break;
     case 2:
       if (trueColor)
@@ -264,4 +268,19 @@ unittest
   c.put(0, 0, 'X', Style.init);
   auto s2 = f.flush(c);
   assert(s2.length > 0 && s2.length < 30);
+}
+
+unittest
+{
+  import std.algorithm.searching : canFind;
+
+  // DOS palette indices must map to the matching ANSI colours.
+  auto c = new Canvas(3, 1);
+  c.put(0, 0, 'a', st(Colors.red, Colors.blue));
+  c.put(1, 0, 'b', st(Colors.yellow, Colors.cyan));
+  c.put(2, 0, 'c', st(Colors.lightRed, Colors.brown));
+  auto s = (new Flusher).flush(c);
+  assert(s.canFind("\x1b[0;31;44ma"));
+  assert(s.canFind("\x1b[0;93;46mb"));
+  assert(s.canFind("\x1b[0;91;43mc"));
 }

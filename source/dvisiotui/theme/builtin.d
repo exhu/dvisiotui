@@ -5,46 +5,50 @@ import dvisiotui.color, dvisiotui.theme.theme, dvisiotui.theme.frames;
 
 @safe:
 
-/// Classic Turbo Vision palette: blue desktop/windows, cyan dialogs-ish, green
-/// buttons.
+/// Classic Turbo Vision palette, as in Borland Pascal 7 / Turbo C++ 3
+/// (`cpAppColor`, "gray dialog" entries): blue-on-grey dotted desktop, grey
+/// windows with white active frames, green buttons, cyan clusters and lists,
+/// white-on-blue input lines. Bright colours, no bold.
 Theme turboVision()
 {
   alias C = Colors;
   Theme t;
   t.name = "Turbo Vision";
   t.glyphs = unicodeGlyphs();
-  t.desktop = st(C.lightGray, C.blue);
-  t.window = st(C.black, C.lightGray); // grey dialog interior
-  t.frame = st(C.white, C.lightGray);
-  t.frameActive = st(C.white, C.lightGray, Attr.bold);
-  t.title = st(C.black, C.lightGray);
-  t.shadow = st(C.darkGray, C.black);
-  t.button = st(C.black, C.green);
-  t.buttonDefault = st(C.lightGreen, C.green, Attr.bold);
-  t.buttonFocus = st(C.white, C.green, Attr.bold);
-  t.buttonDisabled = st(C.darkGray, C.lightGray);
-  t.buttonShadow = st(C.black, C.lightGray);
-  t.buttonHotkey = st(C.yellow, C.green);
-  t.hotkey = st(C.red, C.lightGray);
-  t.input = st(C.white, C.blue);
-  t.inputFocus = st(C.yellow, C.blue);
-  t.inputSelection = st(C.black, C.cyan);
+  t.desktop = st(C.blue, C.lightGray); // 0x71 with '░'
+  t.window = st(C.black, C.lightGray); // 0x70 static text
+  t.frame = st(C.black, C.lightGray); // 0x70 frame passive
+  t.frameActive = st(C.white, C.lightGray); // 0x7F frame active
+  t.title = st(C.white, C.lightGray); // title in active frame colour
+  t.shadow = st(C.darkGray, C.black); // 0x08
+  t.button = st(C.black, C.green); // 0x20
+  t.buttonDefault = st(C.lightCyan, C.green); // 0x2B
+  t.buttonFocus = st(C.white, C.green); // 0x2F
+  t.buttonDisabled = st(C.darkGray, C.lightGray); // 0x78
+  t.buttonShadow = st(C.black, C.lightGray); // 0x70
+  t.buttonHotkey = st(C.yellow, C.green); // 0x2E
+  t.hotkey = st(C.yellow, C.lightGray); // 0x7E label shortcut
+  t.input = st(C.white, C.blue); // 0x1F
+  t.inputFocus = st(C.white, C.blue); // 0x1F
+  t.inputSelection = st(C.white, C.green); // 0x2F
   t.disabled = st(C.darkGray, C.lightGray);
-  t.check = st(C.black, C.lightGray);
-  t.checkFocus = st(C.white, C.black);
-  t.listItem = st(C.black, C.cyan);
-  t.listSelected = st(C.white, C.green);
-  t.listFocused = st(C.black, C.green);
-  t.scrollbar = st(C.blue, C.cyan);
-  t.scrollThumb = st(C.blue, C.cyan);
-  t.progress = st(C.lightGray, C.blue);
-  t.progressDone = st(C.lightGreen, C.blue);
-  t.menu = st(C.black, C.lightGray);
-  t.menuSelected = st(C.white, C.green);
-  t.menuHotkey = st(C.red, C.lightGray);
-  t.menuDisabled = st(C.darkGray, C.lightGray);
-  t.status = st(C.black, C.lightGray);
-  t.statusHotkey = st(C.red, C.lightGray);
+  t.check = st(C.black, C.cyan); // 0x30 cluster normal
+  t.checkFocus = st(C.white, C.cyan); // 0x3F cluster selected
+  t.checkHotkey = st(C.yellow, C.cyan); // 0x3E cluster shortcut
+  t.checkDisabled = st(C.darkGray, C.cyan); // 0x38 cluster disabled
+  t.listItem = st(C.black, C.cyan); // 0x30 list normal
+  t.listSelected = st(C.yellow, C.cyan); // 0x3E list selected
+  t.listFocused = st(C.white, C.green); // 0x2F list focused
+  t.scrollbar = st(C.cyan, C.blue); // 0x13
+  t.scrollThumb = st(C.cyan, C.blue); // 0x13
+  t.progress = st(C.cyan, C.blue);
+  t.progressDone = st(C.white, C.blue);
+  t.menu = st(C.black, C.lightGray); // 0x70
+  t.menuSelected = st(C.black, C.green); // 0x20
+  t.menuHotkey = st(C.red, C.lightGray); // 0x74
+  t.menuDisabled = st(C.darkGray, C.lightGray); // 0x78
+  t.status = st(C.black, C.lightGray); // 0x70
+  t.statusHotkey = st(C.red, C.lightGray); // 0x74
   return t;
 }
 
@@ -87,6 +91,8 @@ Theme monochrome()
   t.disabled = Style(Color.def, Color.def, Attr.dim);
   t.check = n;
   t.checkFocus = r;
+  t.checkHotkey = Style(Color.def, Color.def, Attr.underline);
+  t.checkDisabled = Style(Color.def, Color.def, Attr.dim);
   t.listItem = n;
   t.listSelected = r;
   t.listFocused = r;
@@ -130,6 +136,8 @@ Theme midnight()
   t.disabled = st(Color.rgb(110, 114, 140), win);
   t.check = st(fg, win);
   t.checkFocus = st(Colors.black, acc);
+  t.checkHotkey = st(Color.rgb(255, 150, 100), win);
+  t.checkDisabled = st(Color.rgb(110, 114, 140), win);
   t.listItem = st(fg, inp);
   t.listSelected = st(Colors.white, Color.rgb(60, 70, 110));
   t.listFocused = st(Colors.black, acc);
