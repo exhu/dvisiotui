@@ -1,0 +1,40 @@
+name "dvisio"
+description "Turbo Vision flavoured text UI library with pull-based versioned models"
+license "MIT"
+targetType "library"
+sourcePaths "source"
+importPaths "source"
+
+configuration "library" {
+	targetType "library"
+}
+configuration "hello_dialog" {
+	targetType "executable"
+	targetName "hello_dialog"
+	mainSourceFile "examples/hello_dialog.d"
+}
+configuration "checkboxes" {
+	targetType "executable"
+	targetName "checkboxes"
+	mainSourceFile "examples/checkboxes.d"
+}
+configuration "progress" {
+	targetType "executable"
+	targetName "progress"
+	mainSourceFile "examples/progress.d"
+}
+configuration "file_dialog" {
+	targetType "executable"
+	targetName "file_dialog"
+	mainSourceFile "examples/file_dialog.d"
+}
+configuration "editor" {
+	targetType "executable"
+	targetName "editor"
+	mainSourceFile "examples/editor.d"
+}
+configuration "theme_switcher" {
+	targetType "executable"
+	targetName "theme_switcher"
+	mainSourceFile "examples/theme_switcher.d"
+}

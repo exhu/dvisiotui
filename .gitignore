@@ -1,0 +1,10 @@
+.dub/
+*.o
+*.a
+hello_dialog
+checkboxes
+progress
+file_dialog
+editor
+theme_switcher
+dvisio-test-*
