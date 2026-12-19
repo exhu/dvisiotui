@@ -8,7 +8,7 @@ A Turbo Vision flavoured text-UI library for D. Pure D (POSIX termios + ANSI/xte
 * **Automatic layout**: `vbox`/`hbox`/`Grid`/`Spacer` with weights, dialogs size themselves and centre.
 * Windows are **tiled panes** (`Pane`, `Split` – drag the seam with the mouse); only one **modal `Dialog`** at a time (with shadow). Drop-down menus are drawn as a transient overlay.
 * Keyboard and mouse everywhere (click, double click, drag select, wheel, scroll bars, hot keys, Tab/arrows, F10 menu).
-* **Themes**: `turboVision()` (default), `turboVisionAscii()` (7-bit frames), `monochrome()`, `midnight()` (RGB); build your own `Theme` struct (styles + glyph sets).
+* **Themes**: `turboVision()` (default), `turboVisionAscii()` (7-bit frames), `monochrome()`, plus RGB themes `midnight()`, `gruvboxDark()`, `catppuccinMocha()`, `nord()`, `solarizedLight()`, `amberCrt()`; build your own `Theme` struct (styles + glyph sets).
 * **Optional JSON UI**: describe desktops, dialogs, layouts, widgets, models, and symbolic IDs in JSON (`parseUi` / `loadUiFile`), wire models by name, and preview live with `ui_preview`.
 
 ```d

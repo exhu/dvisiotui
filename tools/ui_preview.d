@@ -73,7 +73,8 @@ private void printUsage()
   writeln("Usage: ui_preview [options] [file.json]");
   writeln("Options:");
   writeln("  --theme=<name>   Initial theme"
-      ~ " (turboVision, ascii, mono, midnight)");
+      ~ " (turboVision, ascii, mono, midnight, gruvbox, catppuccin, nord,"
+      ~ " solarized, amber)");
   writeln("  --no-watch       Disable automatic reload on file modification");
   writeln("  -h, --help       Show this help");
 }
@@ -140,7 +141,9 @@ void main(string[] args)
   {
     MenuItem[] themeItems;
     immutable hot = [
-      "~T~urbo Vision", "Turbo Vision (~A~SCII)", "~M~onochrome", "Mi~d~night"
+      "~T~urbo Vision", "Turbo Vision (~A~SCII)", "~M~onochrome", "Mi~d~night",
+      "~G~ruvbox Dark", "~C~atppuccin Mocha", "~N~ord", "~S~olarized Light",
+      "Am~b~er CRT"
     ];
     foreach (i, t; themes)
     {

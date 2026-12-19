@@ -13,9 +13,7 @@ void main()
   scope (exit)
     app.close();
 
-  Theme[] themes = [
-    turboVision(), turboVisionAscii(), monochrome(), midnight()
-  ];
+  Theme[] themes = builtinThemes();
   string[] names;
   foreach (t; themes)
     names ~= t.name;
