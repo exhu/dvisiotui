@@ -317,6 +317,12 @@ final class Desktop : Widget
     if (modal)
       modal.draw(c, ctx);
     if (menu)
+    {
+      // An open menu owns the keyboard; hide the focused widget's cursor
+      // (it would otherwise show through the drop-down).
+      if (menu.isOpen())
+        ctx.cursorVisible = false;
       menu.drawOverlay(c, ctx);
+    }
   }
 }

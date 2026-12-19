@@ -218,6 +218,30 @@ unittest
 }
 
 unittest
+{ // an open menu hides the focused text area's cursor
+  auto be = new TestBackend(60, 20);
+  auto app = new App(be);
+  auto ta = new TextArea(new TextModel("hi"));
+  app.desktop.root = new Pane("Edit", ta);
+  app.desktop.menu = new MenuBar([
+    Menu("~F~ile", [MenuItem("~Q~uit", 100)])
+  ]);
+  app.ctx.focus(ta);
+  app.draw();
+  assert(app.ctx.cursorVisible);
+  be.feed("\x1bf"); // Alt+F opens the File menu
+  pump(app);
+  app.draw();
+  assert(app.desktop.menu.isOpen() && !app.ctx.cursorVisible);
+  be.feed("\x1b");
+  pump(app);
+  pump(app);
+  app.draw();
+  assert(!app.desktop.menu.isOpen() && app.ctx.cursorVisible);
+  app.close();
+}
+
+unittest
 { // progress bar and label bound to models; Ctrl-C quits
   auto be = new TestBackend(60, 10);
   auto app = new App(be);
