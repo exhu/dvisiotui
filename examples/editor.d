@@ -1,6 +1,6 @@
 /// A small text editor: menu bar, status bar, text area, file dialogs and a find prompt.
 /// Run: dub run --config=editor -- [file]
-import dvisio;
+import dvisiotui;
 import std.file : readText, write, exists, getcwd;
 import std.path : baseName, dirName;
 import std.format : format;
@@ -91,7 +91,7 @@ void main(string[] args) {
 			}
 			break;
 		}
-		case cmdAbout: app.messageBox("About", "dvisio editor demo"); break;
+		case cmdAbout: app.messageBox("About", "dvisiotui editor demo"); break;
 		case cmdQuit: if (confirmDiscard()) return; break;
 		default: break;
 		}

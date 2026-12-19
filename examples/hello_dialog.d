@@ -1,6 +1,6 @@
 /// A form dialog with inputs, radio group, checkboxes, hotkeys and buttons.
 /// Run: dub run --config=hello_dialog
-import dvisio;
+import dvisiotui;
 import std.format : format;
 
 enum : int { cmdForm = 100, cmdQuit = 101, cmdAbout = 102 }
@@ -9,8 +9,8 @@ void main() {
 	auto app = new App;
 	scope (exit) app.close();
 
-	app.desktop.root = new Pane("dvisio demo", new Label(
-		"Welcome to dvisio.\n\n"
+	app.desktop.root = new Pane("dvisiotui demo", new Label(
+		"Welcome to dvisiotui.\n\n"
 		~ "  F10 / Alt+F  open the menu\n"
 		~ "  Tab          move between controls\n"
 		~ "  Alt+letter   jump to a control (red letters)\n"
@@ -31,7 +31,7 @@ void main() {
 		switch (ev.id) {
 		case cmdQuit: return;
 		case cmdAbout:
-			app.messageBox("About", "dvisio - Turbo Vision flavoured\nTUI library for D.");
+			app.messageBox("About", "dvisiotui - Turbo Vision flavoured\nTUI library for D.");
 			break;
 		case cmdForm: form(app); break;
 		default: break;

@@ -1,6 +1,6 @@
 /// Switch between built-in themes (including ASCII-only) at runtime.
 /// Run: dub run --config=theme_switcher
-import dvisio;
+import dvisiotui;
 
 enum { applyId = 100 }
 

@@ -1,7 +1,7 @@
 /// Pull-based models: the summary pane re-reads models whenever their version changes.
 /// Tiled panes, checkboxes, radio group, list box, no callbacks anywhere.
 /// Run: dub run --config=checkboxes
-import dvisio;
+import dvisiotui;
 import std.array : join;
 import std.format : format;
 

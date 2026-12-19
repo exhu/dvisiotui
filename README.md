@@ -1,4 +1,4 @@
-# dvisio
+# dvisiotui
 
 A Turbo Vision flavoured text-UI library for D. Pure D (POSIX termios + ANSI/xterm), no dependencies.
 
@@ -11,7 +11,7 @@ A Turbo Vision flavoured text-UI library for D. Pure D (POSIX termios + ANSI/xte
 * **Themes**: `turboVision()` (default), `turboVisionAscii()` (7-bit frames), `monochrome()`, `midnight()` (RGB); build your own `Theme` struct (styles + glyph sets).
 
 ```d
-import dvisio;
+import dvisiotui;
 
 void main() {
     auto app = new App;                 // enters raw/alt-screen/mouse mode
@@ -56,13 +56,13 @@ while (app.poll(ev, 50 /*ms, optional: yields Event.Type.timer*/)) {
 
 | module | contents |
 | --- | --- |
-| `dvisio.screen`, `color`, `geometry` | cell buffer, clipping `Canvas`, diff `Flusher`, styles |
-| `dvisio.backend` | `Backend` interface, `AnsiBackend` (termios), `TestBackend` |
-| `dvisio.input` | key/mouse events, escape-sequence parser, `EventQueue` |
-| `dvisio.model.models` | versioned models |
-| `dvisio.theme` | `Theme`, glyph sets, built-in themes |
-| `dvisio.ui` | `Widget`, layout, `Pane`/`Dialog`/`Split`, `Desktop`, widgets |
-| `dvisio.app`, `dvisio.dialogs` | `App` (loop, `runModal`, `messageBox`, `inputBox`), `fileDialog` |
+| `dvisiotui.screen`, `color`, `geometry` | cell buffer, clipping `Canvas`, diff `Flusher`, styles |
+| `dvisiotui.backend` | `Backend` interface, `AnsiBackend` (termios), `TestBackend` |
+| `dvisiotui.input` | key/mouse events, escape-sequence parser, `EventQueue` |
+| `dvisiotui.model.models` | versioned models |
+| `dvisiotui.theme` | `Theme`, glyph sets, built-in themes |
+| `dvisiotui.ui` | `Widget`, layout, `Pane`/`Dialog`/`Split`, `Desktop`, widgets |
+| `dvisiotui.app`, `dvisiotui.dialogs` | `App` (loop, `runModal`, `messageBox`, `inputBox`), `fileDialog` |
 
 Keys: Tab/Shift-Tab (or F6) and arrows move focus; Enter = default button; Esc cancels a dialog; Alt+letter activates a control; F10 opens the menu; Ctrl-C copies a selection, otherwise quits.
 

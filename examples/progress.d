@@ -1,6 +1,6 @@
 /// Timer-driven progress indicator; poll(timeout) returns `timer` events so we can animate.
 /// Run: dub run --config=progress
-import dvisio;
+import dvisiotui;
 import std.format : format;
 
 enum : int { startId = 100, cancelId = 101 }

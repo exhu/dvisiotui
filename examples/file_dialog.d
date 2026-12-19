@@ -1,6 +1,6 @@
 /// File open/save dialogs (built-in `fileDialog`) on a tiled desktop.
 /// Run: dub run --config=file_dialog
-import dvisio;
+import dvisiotui;
 import std.file : getcwd;
 
 enum : int { openId = 100, saveId = 101, quitId = 102 }
